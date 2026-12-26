@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+.env
+.env.*
+!.env.example
+data.json
+uploads/
+work/
+*.log
+local.properties
+android/.gradle/
+android/app/build/
+android/build/

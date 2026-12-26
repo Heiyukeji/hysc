@@ -1,0 +1,34 @@
+{
+  "name": "cloudfox-support-desktop",
+  "version": "1.0.0",
+  "description": "云杉人工客服桌面版",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "cn.cloudfox.support",
+    "productName": "云杉客服",
+    "artifactName": "CloudfoxSupport-Setup.${ext}",
+    "directories": { "output": "dist" },
+    "files": ["main.js"],
+    "extraResources": [
+      { "from": "../server.js", "to": "app/server.js" },
+      { "from": "../public", "to": "app/public" }
+    ],
+    "win": { "target": ["nsis"] },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "云杉客服"
+    }
+  }
+}
